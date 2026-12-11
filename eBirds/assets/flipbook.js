@@ -28,7 +28,6 @@
   function makePage(n) {
     var el = document.createElement('div');
     el.className = 'fb-page';
-    if (n === 1 || n === N) el.setAttribute('data-density', 'hard');
     var img = document.createElement('img');
     img.src = url(B.pages, n);
     img.alt = '第 ' + n + ' 頁';
@@ -95,7 +94,7 @@
 
     pf = new St.PageFlip(el, {
       width: size.w, height: size.h, size: 'fixed', autoSize: true,
-      showCover: true, usePortrait: true, drawShadow: true, maxShadowOpacity: 0.45,
+      showCover: false, usePortrait: true, drawShadow: true, maxShadowOpacity: 0.45,
       flippingTime: 700, mobileScrollSupport: false, startPage: current,
       showPageCorners: true, swipeDistance: 30, clickEventForward: true
     });
@@ -106,10 +105,10 @@
   }
 
   /* ---------- 目前位置 ---------- */
-  function visiblePages() {
+  function visiblePages() {        // 目前看得到的頁碼（從 1 開始）；雙頁時是 1–2、3–4…
     var i = current;
-    if (!pf || pf.getOrientation() === 'portrait' || i === 0) return [i + 1];
-    var left = i % 2 === 1 ? i : i - 1;
+    if (!pf || pf.getOrientation() === 'portrait') return [i + 1];
+    var left = i - (i % 2);
     return left + 1 < N ? [left + 1, left + 2] : [left + 1];
   }
 
@@ -120,12 +119,8 @@
     $('btn-prev').disabled = vis[0] <= 1;
     $('btn-next').disabled = vis[vis.length - 1] >= N;
     history.replaceState(null, '', '#p=' + vis[0]);
-    var tocItems = document.querySelectorAll('#toc li');
-    var active = -1;
-    B.toc.forEach(function (t, k) { if (t[1] <= vis[vis.length - 1]) active = k; });
-    tocItems.forEach(function (li, k) { li.classList.toggle('is-on', k === active); });
-    document.querySelectorAll('#thumbs a').forEach(function (a) {
-      a.classList.toggle('is-on', vis.indexOf(Number(a.dataset.page)) >= 0);
+    document.querySelectorAll('#toc a').forEach(function (a) {
+      a.parentNode.classList.toggle('is-on', vis.indexOf(Number(a.dataset.page)) >= 0);
     });
   }
 
@@ -157,14 +152,18 @@
     if (window.innerWidth < 900) closePanel();
   }
 
-  $('toc').innerHTML = B.toc.map(function (t) {
-    return '<li><a href="#p=' + t[1] + '" data-page="' + t[1] + '"><span>' + esc(t[0]) + '</span><span class="fb-toc-no">' + t[1] + '</span></a></li>';
-  }).join('');
-  var th = '';
+  // 目錄：1～N 每一頁依序列出；book.js 的 toc 只提供頁面標題
+  var titles = {};
+  (B.toc || []).forEach(function (t) { titles[t[1]] = t[0]; });
+  var toc = '';
   for (var n = 1; n <= N; n++) {
-    th += '<a href="#p=' + n + '" data-page="' + n + '"><img src="' + url(B.thumbs || B.pages, n) + '" alt="" loading="lazy"><span>' + n + '</span></a>';
+    var title = titles[n] || (videosByPage[n] ? '影片' : '');
+    toc += '<li><a href="#p=' + n + '" data-page="' + n + '">' +
+      '<img src="' + url(B.thumbs || B.pages, n) + '" alt="" loading="lazy">' +
+      '<span class="fb-toc-text"><span class="fb-toc-no">第 ' + n + ' 頁</span>' +
+      (title ? '<span class="fb-toc-title">' + esc(title) + '</span>' : '') + '</span></a></li>';
   }
-  $('thumbs').innerHTML = th;
+  $('toc').innerHTML = toc;
 
   panel.addEventListener('click', function (e) {
     var tab = e.target.closest('[data-tab]');
@@ -247,6 +246,7 @@
   });
 
   /* ---------- 工具列與鍵盤 ---------- */
+  $('btn-logo').addEventListener('click', function () { goTo(1); });
   $('btn-prev').addEventListener('click', function () { if (pf) pf.flipPrev(); });
   $('btn-next').addEventListener('click', function () { if (pf) pf.flipNext(); });
   $('slider').addEventListener('change', function () { goTo(Number(this.value)); });

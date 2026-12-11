@@ -10,6 +10,7 @@
 <body>
 <div class="fb">
   <header class="fb-bar">
+    <button class="fb-logo" id="btn-logo" type="button" title="回到第一頁"><img src="assets/logo.png" alt="臺北市立松山高級中學（回到第一頁）"></button>
     <h1 class="fb-title" id="fb-title"></h1>
     <div class="fb-tools">
       <button class="fb-btn" id="btn-panel" type="button" title="目錄、頁面與搜尋">
@@ -46,12 +47,10 @@
   <aside class="fb-panel" id="panel" aria-label="目錄與搜尋" hidden>
     <div class="fb-tabs" role="tablist">
       <button type="button" role="tab" data-tab="toc" aria-selected="true">目錄</button>
-      <button type="button" role="tab" data-tab="thumbs" aria-selected="false">頁面</button>
       <button type="button" role="tab" data-tab="search" aria-selected="false">搜尋</button>
       <button type="button" class="fb-panel-close" id="panel-close" aria-label="關閉">×</button>
     </div>
     <div class="fb-tab" data-pane="toc"><ol class="fb-toc" id="toc"></ol></div>
-    <div class="fb-tab" data-pane="thumbs" hidden><div class="fb-thumbs" id="thumbs"></div></div>
     <div class="fb-tab" data-pane="search" hidden>
       <input class="fb-search" id="search" type="search" placeholder="輸入要找的文字" autocomplete="off">
       <ol class="fb-results" id="results"></ol>

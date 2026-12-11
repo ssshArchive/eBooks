@@ -7,7 +7,7 @@ window.BOOK = {
  "hd": "pages/hd/{n}.jpg",
  "thumbs": "pages/thumb-{n}.jpg",
  "toc": [
-  ["創刊號", 1],
+  ["封面", 1],
   ["五月二十六日－發現黑冠麻鷺", 2],
   ["孵蛋", 3],
   ["覓食", 4],
