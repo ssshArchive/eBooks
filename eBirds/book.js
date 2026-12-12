@@ -20,7 +20,7 @@ window.BOOK = {
  ],
  "videos": [
   {"page": 7, "src": "video/00034.mp4", "poster": "video/00034.jpg", "rect": [30, 38, 2958, 1656], "base": [2999, 1687]},
-  {"page": 11, "src": "video/bird2.mp4", "poster": "video/bird2.jpg", "rect": [12, 12, 2974, 1662], "base": [2999, 1687]}
+  {"page": 11, "src": "video/00049.mp4", "poster": "video/00049.jpg", "rect": [12, 12, 2974, 1662], "base": [2999, 1687]}
  ],
  "search": {
   "1": ["黑冠麻鷺", "成長日記", "的"],
